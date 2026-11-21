@@ -1,0 +1,6 @@
+
+
+enum WindowMode {
+    Fullscreen,
+    Windowed
+};
