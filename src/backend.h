@@ -1,10 +1,13 @@
 #pragma once
 
-enum WindowMode;
+#include "enum.h"
 
-namespace Backend {
+namespace Backend
+{
+    bool Init(WindowMode windowMode);
 
-bool Init(WindowMode);
-
-bool WindowIsOpen();
+    bool WindowIsOpen();
+    void BeginFrame();
+    void EndFrame();
+    void Shutdown();
 }

@@ -1,12 +1,11 @@
 #include <iostream>
-#include "glad.h"
-#include <GLFW/glfw3.h>
+
 #include "enum.h"
 #include "backend.h"
+#include "renderer.h"
 
-int main () {
-    std::cout << "test" << std::endl;
-
+int main()
+{
     if (!Backend::Init(WindowMode::Windowed))
     {
         std::cout << "Initialisation failed!" << std::endl;
@@ -14,11 +13,13 @@ int main () {
     }
 
     // Render loop
-    while (Backend::WindowIsOpen()) {
-
+    while (Backend::WindowIsOpen())
+    {
+        Backend::BeginFrame();
+        Renderer::Render();
+        Backend::EndFrame();
     }
-    //
 
+    Backend::Shutdown();
     return 0;
 }
-

@@ -35,6 +35,7 @@ target_include_directories(engine_deps INTERFACE
     deps/glad
     deps/glm
     deps/khr
+    src
 )
 
 target_link_libraries(engine_deps INTERFACE
