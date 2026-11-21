@@ -1,6 +1,6 @@
 #include "backend.h"
-#include "glfw/glfw_backend.h"
-#include "api/opengl/gl_backend.h"
+#include "glfw_backend.h"
+#include "gl_backend.h"
 
 namespace Backend
 {

@@ -36,6 +36,9 @@ target_include_directories(engine_deps INTERFACE
     deps/glm
     deps/khr
     src
+    src/q1
+    src/glfw
+    src/api/opengl
 )
 
 target_link_libraries(engine_deps INTERFACE

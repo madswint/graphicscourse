@@ -1,5 +1,5 @@
 #include "renderer.h"
-#include "api/opengl/gl_renderer.h"
+#include "gl_renderer.h"
 
 namespace Renderer
 {
@@ -10,7 +10,7 @@ namespace Renderer
 
     void Render()
     {
-        OpenGLRenderer::Clear(0.2f, 0.3f, 0.3f, 1.0f);
+        OpenGLRenderer::Clear(0.6f, 0.8f, 1.0f, 1.0f);
     }
 
 } // namespace Renderer
