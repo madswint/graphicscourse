@@ -7,6 +7,25 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 find_package(OpenGL REQUIRED)
 
+-- AI fix as I work in Linux and TA or exam censors might be on windows --
+# GLFW: use the system package if there is one (e.g. libglfw3-dev on Linux),
+# otherwise download and build it (Windows has no system GLFW).
+find_package(glfw3 3.3 QUIET)
+if(NOT glfw3_FOUND)
+    include(FetchContent)
+    set(GLFW_BUILD_DOCS OFF CACHE BOOL "" FORCE)
+    set(GLFW_BUILD_TESTS OFF CACHE BOOL "" FORCE)
+    set(GLFW_BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
+    set(GLFW_INSTALL OFF CACHE BOOL "" FORCE)
+    FetchContent_Declare(glfw
+        GIT_REPOSITORY https://github.com/glfw/glfw.git
+        GIT_TAG 3.4
+        GIT_SHALLOW TRUE
+    )
+    FetchContent_MakeAvailable(glfw)
+endif()
+-- AI end --
+
 add_library(engine_deps INTERFACE)
 
 set(THIRD_PARTY_C_SOURCES
@@ -48,7 +67,7 @@ target_link_libraries(engine_deps INTERFACE
 
 
 
-# Editor executable
+# executable
 add_executable(graphics_course
     ${ENGINE_SOURCES}
     ${THIRD_PARTY_C_SOURCES}
@@ -60,11 +79,20 @@ target_link_libraries(graphics_course PRIVATE engine_deps)
 target_compile_definitions(graphics_course PRIVATE)
 
 
-# Sync res/ to build folder whenever any resource file changes
+-- AI fix as I work in Linux and TA or exam censors might be on windows --
+# Put the exe in build/bin/ (the $<1:...> stops Visual Studio adding a Debug/ subfolder)
+set(OUTPUT_DIR ${CMAKE_BINARY_DIR}/bin)
+set_target_properties(graphics_course PROPERTIES
+    RUNTIME_OUTPUT_DIRECTORY $<1:${OUTPUT_DIR}>
+)
+
+# Sync res/ next to the exe whenever any resource file changes
 add_custom_target(sync_resources ALL
     COMMAND ${CMAKE_COMMAND} -E copy_directory
             ${CMAKE_SOURCE_DIR}/res
-            ${CMAKE_BINARY_DIR}/res
+            ${OUTPUT_DIR}/res
     DEPENDS ${RESOURCE_FILES}
 )
+-- AI end--
+
 add_dependencies(graphics_course sync_resources)
