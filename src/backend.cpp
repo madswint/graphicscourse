@@ -1,6 +1,8 @@
 #include "backend.h"
 #include "glfw_backend.h"
 #include "gl_backend.h"
+#include "asset_manager.h"
+#include "ui.h"
 
 namespace Backend
 {
@@ -15,6 +17,9 @@ namespace Backend
             GLFW::Shutdown();
             return false;
         }
+
+        AssetManager::Init();
+        UI::Init(GLFW::GetWindow());
         return true;
     }
 
@@ -26,15 +31,19 @@ namespace Backend
     void BeginFrame()
     {
         GLFW::PollEvents();
+        UI::BeginFrame();
     }
 
     void EndFrame()
     {
+        UI::EndFrame();
         GLFW::SwapBuffers();
     }
 
     void Shutdown()
     {
+        UI::Shutdown();
+        OpenGLBackend::Shutdown();
         GLFW::Shutdown();
     }
 }

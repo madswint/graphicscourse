@@ -1,8 +1,14 @@
 #include "renderer.h"
 #include "gl_renderer.h"
-
+#include "asset_manager.h"
+#include "camera.h"
+#include "ui.h"
 namespace Renderer
 {
+    Camera s_camera;
+
+    Camera &GetCamera() { return s_camera; }
+
     void SetViewport(int w, int h)
     {
         OpenGLRenderer::SetViewport(w, h);
@@ -11,6 +17,14 @@ namespace Renderer
     void Render()
     {
         OpenGLRenderer::Clear(0.6f, 0.8f, 1.0f, 1.0f);
+
+        GameObject go;
+        go.mesh = AssetManager::GetMeshByName("Cube");
+        go.position = glm::vec3(0.0f, 0.0f, 0.0f);
+
+        OpenGLRenderer::Draw(go, s_camera.GetView(), s_camera.GetProjection());
+
+        UI::DrawUI(s_camera);
     }
 
 } // namespace Renderer

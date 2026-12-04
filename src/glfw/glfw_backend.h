@@ -2,6 +2,7 @@
 
 #include "enum.h"
 
+struct GLFWwindow;
 namespace GLFW
 {
     bool Init(WindowMode windowMode);
@@ -9,4 +10,7 @@ namespace GLFW
     void PollEvents();
     void SwapBuffers();
     void Shutdown();
+
+    GLFWwindow *GetWindow();
+
 } // namespace GLFW

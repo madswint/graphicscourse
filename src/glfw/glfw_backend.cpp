@@ -12,9 +12,9 @@ namespace GLFW
     static GLFWwindow *s_window = nullptr;
 
     /// @brief remember: static as it should be private and used only here anyways
-    /// @param window 
-    /// @param width 
-    /// @param height 
+    /// @param window
+    /// @param width
+    /// @param height
     static void FramebufferSizeCallback(GLFWwindow *window, int width, int height)
     {
         Renderer::SetViewport(width, height);
@@ -88,5 +88,6 @@ namespace GLFW
         }
         glfwTerminate();
     }
+    GLFWwindow *GetWindow() { return s_window; }
 
 } // namespace GLFW

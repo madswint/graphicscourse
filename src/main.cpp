@@ -4,13 +4,8 @@
 #include "backend.h"
 #include "renderer.h"
 
-#include "trace_vertex.h"
-
 int main()
 {
-    // for question 1
-    TraceVertex::ComputeAndPrint();
-    //
 
     if (!Backend::Init(WindowMode::Windowed))
     {

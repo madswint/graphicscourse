@@ -7,7 +7,7 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 find_package(OpenGL REQUIRED)
 
--- AI fix as I work in Linux and TA or exam censors might be on windows --
+#-- AI fix as I work in Linux and TA or exam censors might be on windows --
 # GLFW: use the system package if there is one (e.g. libglfw3-dev on Linux),
 # otherwise download and build it (Windows has no system GLFW).
 find_package(glfw3 3.3 QUIET)
@@ -24,7 +24,7 @@ if(NOT glfw3_FOUND)
     )
     FetchContent_MakeAvailable(glfw)
 endif()
--- AI end --
+#-- AI end --
 
 add_library(engine_deps INTERFACE)
 
@@ -54,8 +54,11 @@ target_include_directories(engine_deps INTERFACE
     deps/glad
     deps/glm
     deps/khr
+    deps/imgui-docking
     src
-    src/q1
+    src/ui
+    src/common
+    src/assets
     src/glfw
     src/api/opengl
 )
@@ -79,20 +82,28 @@ target_link_libraries(graphics_course PRIVATE engine_deps)
 target_compile_definitions(graphics_course PRIVATE)
 
 
--- AI fix as I work in Linux and TA or exam censors might be on windows --
+#-- AI fix as I work in Linux and TA or exam censors might be on windows --
 # Put the exe in build/bin/ (the $<1:...> stops Visual Studio adding a Debug/ subfolder)
 set(OUTPUT_DIR ${CMAKE_BINARY_DIR}/bin)
 set_target_properties(graphics_course PROPERTIES
     RUNTIME_OUTPUT_DIRECTORY $<1:${OUTPUT_DIR}>
 )
 
-# Sync res/ next to the exe whenever any resource file changes
-add_custom_target(sync_resources ALL
+# Sync res/ next to the exe whenever any resource file changes.
+# The stamp file records when res/ was last copied; the copy only reruns
+# when a file in res/ is newer than the stamp.
+file(GLOB_RECURSE RESOURCE_FILES CONFIGURE_DEPENDS ${CMAKE_SOURCE_DIR}/res/*)
+set(RESOURCE_STAMP ${CMAKE_BINARY_DIR}/res.stamp)
+add_custom_command(
+    OUTPUT ${RESOURCE_STAMP}
     COMMAND ${CMAKE_COMMAND} -E copy_directory
             ${CMAKE_SOURCE_DIR}/res
             ${OUTPUT_DIR}/res
+    COMMAND ${CMAKE_COMMAND} -E touch ${RESOURCE_STAMP}
     DEPENDS ${RESOURCE_FILES}
 )
--- AI end--
+add_custom_target(sync_resources ALL DEPENDS ${RESOURCE_STAMP})
+#-- AI end--
+
 
 add_dependencies(graphics_course sync_resources)
