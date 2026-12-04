@@ -8,7 +8,7 @@ struct Camera
 {
     // camera pose (shared between projection modes!)
     glm::vec3 eye    = glm::vec3(3.0f, 2.0f, 6.0f); 
-    glm::vec3 target = glm::vec3(0.0f, 0.5f, 0.0f); // should not be equal to eye pos..
+    glm::vec3 target = glm::vec3(0.0f, 0.5f, 0.0f); // should not be equal to eye position..
     glm::vec3 up     = glm::vec3(0.0f, 1.0f, 0.0f); //nonzero! or cross product = 0 and r = 0
         // also cant be parallel to view direction since the right vector is cxross product of view dir and up
     ProjectionMode mode = ProjectionMode::CustomEdges;

@@ -17,7 +17,6 @@ namespace OpenGLRenderer
         g_shaders = std::make_unique<Shader>("res/shaders/geometry.vs", "res/shaders/geometry.fs");
     }
 
-
     void Draw(const GameObject &go, const glm::mat4 &view, const glm::mat4 &projection)
     {
         glm::mat4 model = Operations::Translate(go.position);
@@ -27,8 +26,8 @@ namespace OpenGLRenderer
         g_shaders->setMat4("model", model);
         g_shaders->setMat4("view", view);
         g_shaders->setMat4("projection", projection);
-        g_shaders->setVec3("color", glm::vec3(1.0f, 0.4f, 0.2f));
-
+        g_shaders->setVec3("color", go.color);
+        
         glDrawElementsBaseVertex(GL_TRIANGLES, go.mesh->indexCount, GL_UNSIGNED_INT, (void *)(go.mesh->baseIndex * sizeof(uint32_t)), go.mesh->baseVertex);
     }
 

@@ -22,7 +22,8 @@ struct Mesh
 struct GameObject
 {
     Mesh *mesh;
-    glm::vec3 position;
+    glm::vec3 position = glm::vec3(0.0f);
     glm::vec3 rotation; //todo
     glm::vec3 scale;    //-"-
+    glm::vec3 color = glm::vec3(1.0f, 0.4f, 0.2f);
 };

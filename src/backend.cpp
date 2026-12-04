@@ -3,6 +3,7 @@
 #include "gl_backend.h"
 #include "asset_manager.h"
 #include "ui.h"
+#include "renderer.h"
 
 namespace Backend
 {
@@ -20,6 +21,7 @@ namespace Backend
 
         AssetManager::Init();
         UI::Init(GLFW::GetWindow());
+        Renderer::Init();
         return true;
     }
 
