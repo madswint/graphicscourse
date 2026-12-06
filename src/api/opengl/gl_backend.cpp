@@ -35,11 +35,11 @@ namespace OpenGLBackend
         glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, g_ebo);
         glBufferData(GL_ELEMENT_ARRAY_BUFFER, indices.size() * sizeof(uint32_t), indices.data(), GL_STATIC_DRAW);
 
-        // Attribute 0: position, 3 floats, at the start of each Vertex.
+        // Attribute 0: position, 3 floats at the start of each Vertex.
         glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, sizeof(Vertex), (void *)offsetof(Vertex, position));
         glEnableVertexAttribArray(0);
 
-        // Attribute 1: normal, 3 floats, right after the position.
+        // Attribute 1: normal, 3 floats following right after the position.
         glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, sizeof(Vertex), (void *)offsetof(Vertex, normal));
         glEnableVertexAttribArray(1);
 

@@ -12,19 +12,38 @@ namespace Renderer
 
     void Init()
     {
-        for (int i = 0; i < 5; ++i)
+        for (int i = 0; i < 2; ++i)
         {
-            for (int j = 0; j < 5; ++j)
+            for (int j = 0; j < 2; ++j)
             {
-                for (int k = 0; k < 5; ++k)
+                for (int k = 0; k < 2; ++k)
                 {
+
                     GameObject go;
                     go.mesh = AssetManager::GetMeshByName("Cube");
-                    go.position = glm::vec3(i * 1.5f, j * 1.5f, k * 1.5f);
+                    go.name = "Cube";
+                    if (k != 0)
+                    {
+                        go.color = glm::vec3(0.2f, 0.4f, 1.0f);
+                        go.name = "Back Cube";
+                    }
+                    else
+                    {
+                        go.name = "Front Cube";
+                    }
+
+                    go.position = glm::vec3(i * 1.5f - .75f, j * 1.5f - .75f, k * -4.0f - 5.0f);
                     s_scene.push_back(go);
                 }
             }
         }
+/* 
+        GameObject go;
+        go.mesh = AssetManager::GetMeshByName("Cube");
+        go.name = "Target Cube";
+        go.color = glm::vec3(0.2f, 1.0f, 0.4f);
+        go.position = s_camera.GetTarget();
+        s_scene.push_back(go); */
     }
 
     void SetViewport(int w, int h)
@@ -36,12 +55,15 @@ namespace Renderer
     {
         OpenGLRenderer::Clear(0.6f, 0.8f, 1.0f, 1.0f);
 
+        glm::mat4 view = s_camera.GetView();
+        glm::mat4 projection = s_camera.GetProjection();
+
         for (auto &go : s_scene)
         {
-            OpenGLRenderer::Draw(go, s_camera.GetView(), s_camera.GetProjection());
+            OpenGLRenderer::Draw(go, view, projection);
         }
 
-        UI::DrawUI(s_camera);
+        UI::DrawUI(s_camera, s_scene);
     }
 
 } // namespace Renderer

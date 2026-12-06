@@ -7,8 +7,8 @@
 struct Camera
 {
     // camera pose (shared between projection modes!)
-    glm::vec3 eye    = glm::vec3(3.0f, 2.0f, 6.0f); 
-    glm::vec3 target = glm::vec3(0.0f, 0.5f, 0.0f); // should not be equal to eye position..
+    glm::vec3 eye    = glm::vec3(0.0f, 0.0f, 0.0f); 
+    glm::vec3 target = glm::vec3(0.0f, 0.0f, -5.0f); // should not be equal to eye position..
     glm::vec3 up     = glm::vec3(0.0f, 1.0f, 0.0f); //nonzero! or cross product = 0 and r = 0
         // also cant be parallel to view direction since the right vector is cxross product of view dir and up
     ProjectionMode mode = ProjectionMode::CustomEdges;
@@ -17,7 +17,7 @@ struct Camera
     float l = -1.0f, r = 1.0f, b = -0.75f, t = 0.75f;
 
     // non-selectable edges (fov mode)
-    float fov_y = 41.11f;          
+    float fov_y =73.74f; //should match the above values when 2*atan(0.75)          
     float aspect = 800.0f / 600.0f;
 
     // shared clipping dist
@@ -33,5 +33,10 @@ struct Camera
         if (mode == ProjectionMode::CustomEdges)
             return Operations::Frustum(l, r, b, t, n, f);
         return Operations::Perspective(glm::radians(fov_y), aspect, n, f);
+    }
+
+    glm::vec3 GetTarget() const
+    {
+        return target;
     }
 };

@@ -21,6 +21,7 @@ struct Mesh
 
 struct GameObject
 {
+    std::string name;
     Mesh *mesh;
     glm::vec3 position = glm::vec3(0.0f);
     glm::vec3 rotation; //todo

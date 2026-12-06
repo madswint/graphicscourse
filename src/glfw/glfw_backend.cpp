@@ -6,8 +6,8 @@
 
 namespace GLFW
 {
-    const int WINDOW_WIDTH = 800;
-    const int WINDOW_HEIGHT = 600;
+    const int WINDOW_WIDTH = 1400;
+    const int WINDOW_HEIGHT = 1050;
 
     static GLFWwindow *s_window = nullptr;
 
