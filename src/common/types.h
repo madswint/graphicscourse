@@ -19,7 +19,7 @@ struct Mesh
     std::string name;
 };
 
-struct GameObject
+struct GameObject // remake to entities with light, camera, gameobject under one struct next
 {
     std::string name;
     Mesh *mesh;
@@ -28,3 +28,9 @@ struct GameObject
     glm::vec3 scale;    //-"-
     glm::vec3 color = glm::vec3(1.0f, 0.4f, 0.2f);
 };
+
+ struct Light 
+{
+    glm::vec3 position = glm::vec3(3.0f, 2.5f, -3.0f); // world space
+    glm::vec3 color    = glm::vec3(1.0f);              //
+}; 

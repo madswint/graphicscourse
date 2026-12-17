@@ -10,6 +10,8 @@ namespace OpenGLRenderer
 
     static std::unique_ptr<Shader> g_shaders;
 
+    static const int MAX_LIGHTS = 4;
+
     void Init()
     {
         glEnable(GL_DEPTH_TEST);
@@ -17,17 +19,42 @@ namespace OpenGLRenderer
         g_shaders = std::make_unique<Shader>("res/shaders/geometry.vs", "res/shaders/geometry.fs");
     }
 
-    void Draw(const GameObject &go, const glm::mat4 &view, const glm::mat4 &projection)
+    void Draw(const GameObject &go, const glm::mat4 &view, const glm::mat4 &projection, const std::vector<Light> &lights)
     {
         glm::mat4 model = Operations::Translate(go.position);
+
+        // RTR4 Eq. 5.20-5.21. Computing these on CPU inhstea of once per fragment on GPU, as they only depend on object colour
+        glm::vec3 cCool = glm::vec3(0.0f, 0.0f, 0.55f) + 0.25f * go.color;
+        glm::vec3 cWarm = glm::vec3(0.3f, 0.3f, 0.0f) + 0.25f * go.color;
+        glm::vec3 fUnlit = 0.5f * cCool;
+
+        // we need the eyepos for the shading to function. Instead of passing it directly we can just take the inverse of the view matrix (since the view matrix moves the eye to the origin; the inverse would move origin to eye)
+        //  the translation column of the inverse must then be the camera eye pos
+
+        glm::vec3 eyePos = glm::vec3(glm::inverse(view)[3]);
 
         glBindVertexArray(OpenGLBackend::GetVAO());
         g_shaders->use();
         g_shaders->setMat4("model", model);
         g_shaders->setMat4("view", view);
         g_shaders->setMat4("projection", projection);
+        g_shaders->setMat3("normalMatrix", Operations::NormalMatrix(model)); // this is new to me. I normally compute this on GPU as I learned through LearnOpenGL, but through AI I learned that doing it on the CPU is better
+                                                                             //  since this operation computes it only once per object while on the GPU, its once per vertex (with inverse(model)*normal)
         g_shaders->setVec3("color", go.color);
-        
+        g_shaders->setVec3("eyePos", eyePos);
+        g_shaders->setVec3("fUnlit", fUnlit);
+        g_shaders->setVec3("warmColor", cWarm);
+
+        int count = std::min((int)lights.size(), MAX_LIGHTS);
+        g_shaders->setInt("lightCount", count);
+        for (int i = 0; i < count; ++i)
+        {
+            // every member of every array element found by its full name "lights[0].position", "lights[0].color"
+            std::string idx = "lights[" + std::to_string(i) + "]";
+            g_shaders->setVec3(idx + ".position", lights[i].position);
+            g_shaders->setVec3(idx + ".color", lights[i].color);
+        }
+
         glDrawElementsBaseVertex(GL_TRIANGLES, go.mesh->indexCount, GL_UNSIGNED_INT, (void *)(go.mesh->baseIndex * sizeof(uint32_t)), go.mesh->baseVertex);
     }
 

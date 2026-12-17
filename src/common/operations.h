@@ -15,4 +15,7 @@ namespace Operations
     // Perspective projection from vertical field of view in radians
     //   aspect ratio (width / height) near and far (RTR4 Eq. 4.75)
     glm::mat4 Perspective(float fovy, float aspect, float n, float f);
+
+    glm::mat3 NormalMatrix(const glm::mat4 &model);
+
 }

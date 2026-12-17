@@ -88,6 +88,37 @@ namespace GLFW
         }
         glfwTerminate();
     }
+
+    bool IsKeyDown(int key)
+    {
+        return glfwGetKey(s_window, key) == GLFW_PRESS;
+    }
+
+    bool IsMouseButtonDown(int button)
+    {
+        return glfwGetMouseButton(s_window, button) == GLFW_PRESS;
+    }
+
+    void GetCursorPos(double &x, double &y)
+    {
+        glfwGetCursorPos(s_window, &x, &y);
+    }
+
+    void SetCursorLocked(bool locked)
+    {
+
+        glfwSetInputMode(s_window, GLFW_CURSOR, locked ? GLFW_CURSOR_DISABLED : GLFW_CURSOR_NORMAL);
+
+       /*  if (glfwRawMouseMotionSupported())
+            glfwSetInputMode(s_window, GLFW_RAW_MOUSE_MOTION, locked ? GLFW_TRUE : GLFW_FALSE); */
+    }
+
+    double GetTime()
+    {
+        return glfwGetTime();
+    }
+
+
     GLFWwindow *GetWindow() { return s_window; }
 
 } // namespace GLFW

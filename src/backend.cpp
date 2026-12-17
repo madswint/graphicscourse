@@ -7,6 +7,9 @@
 
 namespace Backend
 {
+
+    double GetTime() { return GLFW::GetTime(); }
+
     bool Init(WindowMode windowMode)
     {
         if (!GLFW::Init(windowMode))
@@ -48,4 +51,5 @@ namespace Backend
         OpenGLBackend::Shutdown();
         GLFW::Shutdown();
     }
+
 }

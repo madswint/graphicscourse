@@ -11,6 +11,12 @@ namespace GLFW
     void SwapBuffers();
     void Shutdown();
 
+    bool IsKeyDown(int key);         
+    bool IsMouseButtonDown(int button); 
+    void GetCursorPos(double &x, double &y);
+    void SetCursorLocked(bool locked); 
+    double GetTime();  
+
     GLFWwindow *GetWindow();
 
 } // namespace GLFW

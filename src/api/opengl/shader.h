@@ -98,6 +98,12 @@ public:
         glUniform3fv(glGetUniformLocation(ID, name.c_str()), 1, &value[0]);
     }
 
+    void setMat3(const std::string &name, const glm::mat3 &mat) const
+    {
+        //  GL_FALSE = don't transpose: glm is already column-major, as OpenGL expects
+        glUniformMatrix3fv(glGetUniformLocation(ID, name.c_str()), 1, GL_FALSE, &mat[0][0]);
+    }
+
     void setMat4(const std::string &name, const glm::mat4 &mat) const
     {
         // GL_FALSE = don't transpose: glm is already column-major, as OpenGL expects

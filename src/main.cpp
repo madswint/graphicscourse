@@ -6,6 +6,7 @@
 
 int main()
 {
+    double lastTime = Backend::GetTime();
 
     if (!Backend::Init(WindowMode::Windowed))
     {
@@ -17,7 +18,15 @@ int main()
     while (Backend::WindowIsOpen())
     {
         Backend::BeginFrame();
+
+        double now = Backend::GetTime();
+        float dt = (float)(now - lastTime);
+        lastTime = now;
+
+        //Renderer::Update(dt); //treat the renderer as a "game.cpp" for now
         Renderer::Render();
+
+
         Backend::EndFrame();
     }
 

@@ -5,10 +5,11 @@
 #include "ui.h"
 namespace Renderer
 {
-    Camera s_camera;
-    std::vector<GameObject> s_scene;
+    Camera camera;
+    std::vector<GameObject> scene;
+    std::vector<Light> lights = {Light()};  // make this a gameobject later??
 
-    Camera &GetCamera() { return s_camera; }
+    Camera &GetCamera() { return camera; }
 
     void Init()
     {
@@ -33,7 +34,7 @@ namespace Renderer
                     }
 
                     go.position = glm::vec3(i * 1.5f - .75f, j * 1.5f - .75f, k * -4.0f - 5.0f);
-                    s_scene.push_back(go);
+                    scene.push_back(go);
                 }
             }
         }
@@ -42,8 +43,8 @@ namespace Renderer
         go.mesh = AssetManager::GetMeshByName("Cube");
         go.name = "Target Cube";
         go.color = glm::vec3(0.2f, 1.0f, 0.4f);
-        go.position = s_camera.GetTarget();
-        s_scene.push_back(go); */
+        go.position = camera.GetTarget();
+        scene.push_back(go); */
     }
 
     void SetViewport(int w, int h)
@@ -55,15 +56,15 @@ namespace Renderer
     {
         OpenGLRenderer::Clear(0.6f, 0.8f, 1.0f, 1.0f);
 
-        glm::mat4 view = s_camera.GetView();
-        glm::mat4 projection = s_camera.GetProjection();
+        glm::mat4 view = camera.GetView();
+        glm::mat4 projection = camera.GetProjection();
 
-        for (auto &go : s_scene)
+        for (auto &go : scene)
         {
-            OpenGLRenderer::Draw(go, view, projection);
+            OpenGLRenderer::Draw(go, view, projection, lights);
         }
 
-        UI::DrawUI(s_camera, s_scene);
+        UI::DrawUI(camera, scene, lights);
     }
 
 } // namespace Renderer
