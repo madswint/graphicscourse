@@ -21,7 +21,7 @@ struct Camera
     float aspect = 800.0f / 600.0f;
 
     // shared clipping dist
-    float n = 1.0f, f = 10.0f;
+    float n = 1.0f, f = 100.0f;
 
     glm::mat4 GetView() 
     {

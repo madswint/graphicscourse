@@ -7,22 +7,31 @@ in vec3 vWorldNormal;
 out vec4 FragColor;
 
 struct Light { vec3 position; vec3 color; };
-uniform Light lights[MAX_LIGHTS]; //UBO to allow more than one light (instead of several individuao uniforms)
+uniform Light lights[MAX_LIGHTS]; 
 uniform int   lightCount;
 uniform vec3  eyePos;
 uniform vec3  fUnlit;    // 0.5 * c_cool, computed on the CPU
 uniform vec3  warmColor; // c_warm, computed on the CPU
+uniform bool  edgePass;  // true when drawing the wireframe edges
+uniform vec3  edgeColor;
 
 vec3 lit(vec3 l, vec3 n, vec3 v)   // f_lit, Eq. 5.21 rtr4
 {
     vec3 r_l = reflect(-l, n);      // 2(n.l)n - l
-    float s = clamp(100.0 * dot(r_l, v) - 97.0, 0.0, 1.0);
+    float s = clamp(100.0 * dot(r_l, v) - 97.0, 0.0, 1.0); // 100 and 97 as in rtr4
     vec3 highlightColor = vec3(2.0, 2.0, 2.0);
     return mix(warmColor, highlightColor, s);
 }
 
 void main()
 {
+    // wireframe pass , no lighting
+    if (edgePass)
+    {
+        FragColor = vec4(edgeColor, 1.0);
+        return;
+    }
+
     vec3 n = normalize(vWorldNormal);
     vec3 v = normalize(eyePos - vWorldPos);
     vec3 color = fUnlit;    // unlit term

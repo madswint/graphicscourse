@@ -4,7 +4,7 @@
 #include "imgui_impl_glfw.h"
 #include "imgui_impl_opengl3.h"
 #include "types.h"
-
+#include "renderer.h"
 namespace UI
 {
     float PANEL_WIDTH = 420.0f; // starting width of each side panel
@@ -137,7 +137,7 @@ namespace UI
         ImGui::DestroyContext();
     }
 
-     // left panel to contain settings from A1
+    // left panel to contain settings from A1
     void DrawSettingsPanel(Camera &cam, std::vector<Light> &lights)
     {
         ImGui::SetNextWindowPos(ImVec2(10.0f, 10.0f), ImGuiCond_FirstUseEver);
@@ -163,6 +163,22 @@ namespace UI
             }
         }
 
+        RenderSettings &settings = Renderer::GetRenderSettings();
+
+        if (ImGui::CollapsingHeader("Rendering", ImGuiTreeNodeFlags_DefaultOpen))
+        {
+            ImGui::SeparatorText("1.1.2 Hidden surfaces");
+            ImGui::Checkbox("Depth test", &settings.depthTest);
+            ImGui::Checkbox("Reverse draw order", &settings.reverseDrawOrder);
+
+            ImGui::SeparatorText("1.2 Solid wireframe");
+            ImGui::Checkbox("Draw edges", &settings.wireframe);
+            ImGui::Checkbox("Polygon offset on surface", &settings.polygonOffset);
+            ImGui::SliderFloat("Offset factor", &settings.offsetFactor, 0.0f, 10.0f);
+            ImGui::SliderFloat("Offset units", &settings.offsetUnits, 0.0f, 100.0f);
+            ImGui::ColorEdit3("Edge colour", &settings.edgeColor.x);
+        }
+        
         if (ImGui::CollapsingHeader("Projection", ImGuiTreeNodeFlags_DefaultOpen))
         {
             int mode = (int)cam.mode; // set the starting val
@@ -259,12 +275,12 @@ namespace UI
         ImGui::End();
     }
 
-    void DrawUI(Camera &cam, std::vector<GameObject> &scene, std::vector<Light> &lights)
+    void DrawUI(Camera &camera, std::vector<GameObject> &scene, std::vector<Light> &lights)
     {
 
         ImGui::DockSpaceOverViewport(0, nullptr, ImGuiDockNodeFlags_PassthruCentralNode);
 
-        DrawSettingsPanel(cam, lights);
-        DrawEntityListPanel(cam, scene, lights);
+        DrawSettingsPanel(camera, lights);
+        DrawEntityListPanel(camera, scene, lights);
     }
 }

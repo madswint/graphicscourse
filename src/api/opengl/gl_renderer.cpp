@@ -4,6 +4,7 @@
 #include <memory>
 #include "gl_backend.h"
 #include "operations.h"
+#include "renderer.h"
 
 namespace OpenGLRenderer
 {
@@ -19,7 +20,15 @@ namespace OpenGLRenderer
         g_shaders = std::make_unique<Shader>("res/shaders/geometry.vs", "res/shaders/geometry.fs");
     }
 
-    void Draw(const GameObject &go, const glm::mat4 &view, const glm::mat4 &projection, const std::vector<Light> &lights)
+    void SetDepthTest(bool enabled)
+    {
+        if (enabled)
+            glEnable(GL_DEPTH_TEST);
+        else
+            glDisable(GL_DEPTH_TEST);
+    }
+
+    void Draw(const GameObject &go, const glm::mat4 &view, const glm::mat4 &projection, const std::vector<Light> &lights, bool edgePass)
     {
         glm::mat4 model = Operations::Translate(go.position);
 
@@ -31,7 +40,7 @@ namespace OpenGLRenderer
         // we need the eyepos for the shading to function. Instead of passing it directly we can just take the inverse of the view matrix (since the view matrix moves the eye to the origin; the inverse would move origin to eye)
         //  the translation column of the inverse must then be the camera eye pos
 
-        glm::vec3 eyePos = glm::vec3(glm::inverse(view)[3]);
+        glm::vec3 eyePos = glm::vec3(glm::inverse(view)[3]); // on second thought maybe this is expensive being fcalled every frame?
 
         glBindVertexArray(OpenGLBackend::GetVAO());
         g_shaders->use();
@@ -55,7 +64,27 @@ namespace OpenGLRenderer
             g_shaders->setVec3(idx + ".color", lights[i].color);
         }
 
+        
+        RenderSettings &settings = Renderer::GetRenderSettings();
+        g_shaders->setBool("edgePass", edgePass);
+        g_shaders->setVec3("edgeColor", settings.edgeColor);
+
+        if (edgePass)
+        {
+            // rasterize each triangle's 3 edges as lines instead of filling it
+            glPolygonMode(GL_FRONT_AND_BACK, GL_LINE);
+        }
+        else if (settings.wireframe && settings.polygonOffset)
+        {
+            glEnable(GL_POLYGON_OFFSET_FILL);
+            glPolygonOffset(settings.offsetFactor, settings.offsetUnits);
+        }
+
         glDrawElementsBaseVertex(GL_TRIANGLES, go.mesh->indexCount, GL_UNSIGNED_INT, (void *)(go.mesh->baseIndex * sizeof(uint32_t)), go.mesh->baseVertex);
+
+        // back to normal, so the next draw (and ImGui) gets filled triangles without offset
+        glPolygonMode(GL_FRONT_AND_BACK, GL_FILL);
+        glDisable(GL_POLYGON_OFFSET_FILL);
     }
 
     void SetViewport(int w, int h)
